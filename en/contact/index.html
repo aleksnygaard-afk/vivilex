@@ -163,7 +163,7 @@ a{color:#1f2a37}a:hover{color:#8a6d1f}
 </select></label>
 </div>
 <label><span class="vx-lbl">Brief Description of Your Matter</span><textarea class="vx-field" id="cf-msg" name="message" required placeholder="Briefly tell us what you need..." style="min-height: 150px; resize: vertical"></textarea></label>
-<button type="submit" style="padding: 16px; background: #b8973a; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: #0d1b2e">Send via WhatsApp</button>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="submit" data-via="wa" style="padding: 16px; background: #b8973a; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: #0d1b2e; flex: 1 1 220px">Send via WhatsApp</button><button type="submit" data-via="email" style="padding: 16px; background: #ffffff; border: 1px solid #b8973a; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: #0d1b2e; flex: 1 1 220px">Send via Email</button></div>
 <p class="form-msg" id="form-msg" role="status">Opening WhatsApp… If it does not open, message us directly at +62 812-1173-6489.</p>
 <p style="font-size: 15px; line-height: 1.7; color: #1f2a37; font-weight: 500; margin: 0">We typically respond within 1 business day (Mon–Fri, 09:00–17:00 WIB).</p>
 <p style="font-size: 14px; line-height: 1.7; color: #4a5568">The information you send is kept confidential. Sending a message does not yet create an attorney–client relationship.</p>
@@ -257,8 +257,14 @@ a{color:#1f2a37}a:hover{color:#8a6d1f}
   if(v('cf-area'))L.push(W.f.area+': '+v('cf-area'));
   if(v('cf-lang'))L.push(W.f.lang+': '+v('cf-lang'));
   L.push('',W.f.msg+': '+v('cf-msg'));
+  var via=(e.submitter&&e.submitter.dataset.via)||'wa',box=document.getElementById('form-msg');
+  if(via==='email'){
+   box.textContent='Opening your email app… If it does not open, email us directly at info@vivi-lex.com.';box.style.display='block';
+   location.href='mailto:info@vivi-lex.com?subject='+encodeURIComponent('Legal consultation'+(v('cf-area')?' — '+v('cf-area'):'')+' — '+v('cf-name'))+'&body='+encodeURIComponent(L.join('\n'));
+   return;
+  }
   var url='https://wa.me/6281211736489?text='+encodeURIComponent(L.join('\n'));
-  document.getElementById('form-msg').style.display='block';
+  box.textContent='Opening WhatsApp… If it does not open, message us directly at +62 812-1173-6489.';box.style.display='block';
   var w=window.open(url,'_blank');if(!w)location.href=url;
  });
 })();
