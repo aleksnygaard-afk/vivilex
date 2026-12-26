@@ -162,6 +162,15 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 .a-rel{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
 .a-rel a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d1f;font-weight:600;text-decoration:none}
 @media (max-width:640px){.a-hero{padding:56px 20px 64px}.a-hero h1{font-size:38px}.a-list{padding:64px 20px}.a-body{padding:56px 20px 56px}.prose{font-size:17px}.prose>p:first-child{font-size:18px}.art-card{padding:26px}}
+
+/* ---- floating WhatsApp button ---- */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(7,17,30,.28);transition:transform .25s ease,box-shadow .25s ease}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(7,17,30,.34)}
+.wa-float:focus-visible{outline:3px solid #d4af5a;outline-offset:3px}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media (max-width:640px){.wa-float{right:16px;bottom:16px;width:56px;height:56px}.wa-float svg{width:30px;height:30px}.vx footer{padding-bottom:88px!important}}
+@media print{.wa-float{display:none}}
+@media (prefers-reduced-motion:reduce){.wa-float,.wa-float:hover{transition:none;transform:none}}
 /* ---- motion: calm editorial animations ---- */
 @keyframes vx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes vx-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -347,5 +356,6 @@ details[open] p{animation:vx-fade .25s ease-out}
  if(h){var sc=function(){var s=window.scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s);}};window.addEventListener('scroll',sc,{passive:true});sc();}
 })();
 </script>
+<a class="wa-float" href="https://wa.me/6281211736489?text=Hello%20Vivilex%2C%20I%20would%20like%20a%20consultation." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.62c-2 0-3.95-.54-5.66-1.55l-.4-.24-3.97 1.04 1.06-3.87-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.87 4.78-10.64 10.65-10.64 5.86 0 10.62 4.77 10.62 10.64 0 5.87-4.77 10.62-10.63 10.62zm5.83-7.96c-.32-.16-1.9-.94-2.19-1.04-.3-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></a>
 </body>
 </html>
