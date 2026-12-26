@@ -1,6 +1,6 @@
 // Contact form endpoint for vivi-lex.com — sends the form to the firm's mailbox via Resend.
 // Required Vercel environment variable: RESEND_API_KEY
-// Optional: CONTACT_TO (default info@vivi-lex.com), CONTACT_FROM (default "Vivilex Website <website@vivi-lex.com>")
+// Optional: CONTACT_TO (default info@vivi-lex.com), CONTACT_FROM_ADDRESS (default website@vivi-lex.com)
 const LIMITS = { name: 120, phone: 60, email: 160, area: 120, language: 60, message: 5000 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ALLOWED = /^https:\/\/((www\.)?vivi-lex\.com|vivilex[a-z0-9-]*\.vercel\.app)$/;
@@ -17,8 +17,8 @@ module.exports = async (req, res) => {
 
   const f = {};
   for (const k of Object.keys(LIMITS)) f[k] = String(b[k] ?? '').trim().slice(0, LIMITS[k]);
-  if (!f.name || !f.message) return res.status(400).json({ ok: false, error: 'missing' });
   const validEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(f.email);
+  if (!f.name || !f.message || !validEmail) return res.status(400).json({ ok: false, error: 'missing' });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ ok: false, error: 'not configured' });
@@ -33,12 +33,12 @@ module.exports = async (req, res) => {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nMessage:\n${f.message}`;
 
   const payload = {
-    from: process.env.CONTACT_FROM || 'Vivilex Website <website@vivi-lex.com>',
+    from: `${f.name.replace(/["<>\r\n,;]/g, '').slice(0, 60)} via Vivilex Website <${process.env.CONTACT_FROM_ADDRESS || 'website@vivi-lex.com'}>`,
     to: [process.env.CONTACT_TO || 'info@vivi-lex.com'],
     subject: `Website consultation request — ${f.name}${f.area ? ' — ' + f.area : ''}`,
     html, text,
+    reply_to: f.email,
   };
-  if (validEmail) payload.reply_to = f.email;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

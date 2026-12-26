@@ -260,6 +260,8 @@ a{color:#1f2a37}a:hover{color:#8a6d1f}
   L.push('',W.f.msg+': '+v('cf-msg'));
   var via=(e.submitter&&e.submitter.dataset.via)||'wa',box=document.getElementById('form-msg');
   if(via==='email'){
+   if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v('cf-email'))){box.textContent='Please enter your email address so we can reply to you.';box.style.display='block';var em=document.getElementById('cf-email');em.focus();em.setAttribute('aria-invalid','true');return;}
+   document.getElementById('cf-email').removeAttribute('aria-invalid');
    var btn=e.submitter;btn.disabled=true;box.textContent='Sending your message…';box.style.display='block';
    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({name:v('cf-name'),phone:v('cf-phone'),email:v('cf-email'),area:v('cf-area'),language:v('cf-lang'),message:v('cf-msg'),website:v('cf-website')})})
