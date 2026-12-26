@@ -139,7 +139,8 @@ a{color:#1f2a37}a:hover{color:#8a6d1f}
 <div style="max-width: 1100px; margin: 0 auto">
 
 <div style="display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start">
-<form id="cf" style="flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<form id="cf" style="position: relative; flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Website<input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <label style="flex: 1 1 220px"><span class="vx-lbl">Fullt navn</span><input class="vx-field" type="text" id="cf-name" name="name" autocomplete="name" required placeholder="Navnet ditt"></label>
 <label style="flex: 1 1 220px"><span class="vx-lbl">Telefon / WhatsApp</span><input class="vx-field" type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="+62 ..."></label>
@@ -259,8 +260,12 @@ a{color:#1f2a37}a:hover{color:#8a6d1f}
   L.push('',W.f.msg+': '+v('cf-msg'));
   var via=(e.submitter&&e.submitter.dataset.via)||'wa',box=document.getElementById('form-msg');
   if(via==='email'){
-   box.textContent='Åpner e-postprogrammet ditt … Hvis det ikke åpnes, send en e-post direkte til info@vivi-lex.com.';box.style.display='block';
-   location.href='mailto:info@vivi-lex.com?subject='+encodeURIComponent('Juridisk konsultasjon'+(v('cf-area')?' — '+v('cf-area'):'')+' — '+v('cf-name'))+'&body='+encodeURIComponent(L.join('\n'));
+   var btn=e.submitter;btn.disabled=true;box.textContent='Sender meldingen …';box.style.display='block';
+   fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:v('cf-name'),phone:v('cf-phone'),email:v('cf-email'),area:v('cf-area'),language:v('cf-lang'),message:v('cf-msg'),website:v('cf-website')})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw 0;})})
+   .then(function(){box.textContent='Takk! Meldingen din er sendt til info@vivi-lex.com. Vi tar kontakt med deg snart.';f.reset();btn.disabled=false;})
+   .catch(function(){box.innerHTML='Meldingen kunne ikke sendes. Send en e-post direkte til <a href="mailto:info@vivi-lex.com">info@vivi-lex.com</a> eller bruk WhatsApp.';btn.disabled=false;});
    return;
   }
   var url='https://wa.me/6281211736489?text='+encodeURIComponent(L.join('\n'));
