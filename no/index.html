@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -116,6 +117,42 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 .a-cta p{font-size:17px;color:#0d1b2e;margin:0 0 28px}
 .a-cta a{display:inline-block;padding:16px 40px;background:#0d1b2e;color:#f5f0e8;text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 @media (max-width:600px){.a-hero{padding:56px 20px 64px}.a-hero h1{font-size:38px}.a-list{padding:64px 20px}.prose{font-size:17px}.prose h2{font-size:28px}.a-cta h2{font-size:32px}}
+
+/* ---- motion: calm editorial animations ---- */
+@keyframes vx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vx-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hero-seq>*{animation:vx-rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.hero-seq>:nth-child(2){animation-delay:.06s}.hero-seq>:nth-child(3){animation-delay:.12s}.hero-seq>:nth-child(4){animation-delay:.18s}.hero-seq>:nth-child(5){animation-delay:.24s}.hero-seq>:nth-child(n+6){animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.stagger>.reveal:nth-child(2){transition-delay:60ms}.stagger>.reveal:nth-child(3){transition-delay:120ms}.stagger>.reveal:nth-child(4){transition-delay:180ms}.stagger>.reveal:nth-child(5){transition-delay:240ms}.stagger>.reveal:nth-child(n+6){transition-delay:300ms}
+.js .line-draw{transform:scaleX(0);transform-origin:center;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.js .line-draw.ld-left,.js .line-draw.flank-r{transform-origin:left}
+.js .line-draw.flank-l{transform-origin:right}
+.js .line-draw.in{transform:scaleX(1)}
+.vx-card img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.vx-card:hover img{transform:scale(1.035)}
+.vx-card .arr{display:inline-block;transition:transform .25s ease}
+.vx-card:hover .arr{transform:translateX(4px)}
+.hdr-cta,.btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn-o:hover{background-color:rgba(212,175,90,.12)!important}
+details summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';flex:none;font-family:'Montserrat',sans-serif;font-weight:300;font-size:26px;line-height:1;color:#b8973a;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:vx-fade .25s ease-out}
+.hdr{transition:box-shadow .25s ease,margin-bottom .25s ease}
+.hdr-in{transition:min-height .25s ease}
+.hdr.scrolled{box-shadow:0 8px 24px rgba(7,17,30,.25)}
+@media (min-width:641px){.hdr.scrolled{margin-bottom:20px}.hdr.scrolled .hdr-in{min-height:84px}}
+@media print{.js .reveal,.js .line-draw{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .reveal,.js .line-draw{opacity:1!important;transform:none!important}
+ .vx-card:hover,.vx-card:hover img,.vx-card:hover .arr{transform:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "Vivilex Attorneys at Law", "url": "https://vivi-lex.com/", "logo": "https://vivi-lex.com/img/logo-v2.png", "image": "https://vivi-lex.com/og-image.jpg", "telephone": "+62 812-1173-6489", "email": "info@vivi-lex.com", "address": {"@type": "PostalAddress", "streetAddress": "Villa Panbil Blok P 03A, Muka Kuning, Sei Beduk", "addressLocality": "Batam", "addressRegion": "Kepulauan Riau", "postalCode": "29433", "addressCountry": "ID"}, "areaServed": [{"@type": "City", "name": "Batam"}, {"@type": "AdministrativeArea", "name": "Kepulauan Riau"}], "availableLanguage": ["Indonesian", "English", "Norwegian"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}], "alternateName": "Vivilex", "hasMap": "https://maps.google.com/?cid=4215380357157091543", "knowsLanguage": ["id", "en", "nb"], "sameAs": ["https://maps.google.com/?cid=4215380357157091543"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvordan bestiller jeg en konsultasjon hos Vivilex?", "acceptedAnswer": {"@type": "Answer", "text": "Kontakt oss på WhatsApp på (+62) 812 1173 6489, på e-post eller via skjemaet på kontaktsiden. Beskriv saken kort, så avtaler vi en konsultasjon på kontoret vårt i Batam, på telefon eller på video."}}, {"@type": "Question", "name": "Hvilke saker hjelper dere med?", "acceptedAnswer": {"@type": "Answer", "text": "Sivile og kommersielle tvister, selskapsrett og etablering av selskap, eiendom, familierett og arv (inkludert skilsmisse), arbeidsrett samt generell juridisk rådgivning og dokumenter."}}, {"@type": "Question", "name": "Kan jeg få rådgivning på norsk?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Grunnleggeren vår, Novrianti, S.H., snakker norsk, og alle advokatene våre snakker flytende engelsk."}}, {"@type": "Question", "name": "Hjelper dere klienter som bor i Norge?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Vi bistår klienter i hele Batam og klienter som bor i Norge eller andre land. Konsultasjoner kan gjøres på video, og dokumenter kan sendes elektronisk."}}, {"@type": "Question", "name": "Når har dere åpent?", "acceptedAnswer": {"@type": "Answer", "text": "Mandag til fredag kl. 09.00–17.00 (indonesisk tid, WIB). Lørdag etter avtale."}}]}</script>
@@ -127,18 +164,18 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 
 <section class="vx-sec" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(184,151,58,0.18) 0%, transparent 65%), linear-gradient(180deg, #0d1b2e 0%, #112240 100%); padding: 44px 32px 112px; color: #f5f0e8; text-align: center">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center">
-<div style="min-width: 0; display: flex; flex-direction: column; align-items: center">
+<div class="hero-seq" style="min-width: 0; display: flex; flex-direction: column; align-items: center">
 <img width="227" height="196" src="/img/logo-v2.png" alt="Vivilex Attorneys at Law" style="height: 196px; max-width: 100%; width: auto; margin: 22px 0 26px">
 <div style="display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: #d4af5a; font-weight: 600; margin-bottom: 28px">
-<div style="width: 44px; height: 1px; background: #d4af5a"></div>
+<div class="line-draw flank-l" style="width: 44px; height: 1px; background: #d4af5a"></div>
 <span>Advokater og juridiske rådgivere</span>
-<div style="width: 44px; height: 1px; background: #d4af5a"></div>
+<div class="line-draw flank-r" style="width: 44px; height: 1px; background: #d4af5a"></div>
 </div>
 <h1 class="vx-h1" style="font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 400; line-height: 1.04; color: #ffffff; margin-bottom: 24px">Norsktalende advokat<br>i <em style="color: #d4af5a; font-style: italic">Batam, Indonesia</em>.</h1>
 <p style="font-size: 18px; line-height: 1.85; color: #c9d2e0; max-width: 620px; margin: 0 auto 40px">Omfattende juridiske tjenester for privatpersoner, bedrifter, investorer og institusjoner – med integritet, strategisk tenkning og høy faglig kvalitet.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 48px">
-<a href="/no/kontakt/" style="display: inline-block; padding: 18px 40px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Be om konsultasjon</a>
-<a href="#layanan" style="display: inline-block; padding: 17px 40px; border: 1px solid rgba(212,175,90,0.7); color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500">Fagområder</a>
+<a class="btn" href="/no/kontakt/" style="display: inline-block; padding: 18px 40px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Be om konsultasjon</a>
+<a class="btn btn-o" href="#layanan" style="display: inline-block; padding: 17px 40px; border: 1px solid rgba(212,175,90,0.7); color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500">Fagområder</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
 <span style="font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(212,175,90,0.45); padding: 8px 14px; color: #f5f0e8">Bahasa Indonesia</span>
@@ -172,10 +209,10 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 
 <section class="vx-sec" style="background: #ffffff; padding: 112px 32px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0">
+<div class="reveal" style="flex: 1 1 440px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 18px">Om firmaet</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #0d1b2e; line-height: 1.12; margin-bottom: 20px">Strategiske juridiske løsninger. Førsteklasses bistand.</h2>
-<div style="width: 64px; height: 3px; background: #b8973a; margin-bottom: 28px"></div>
+<div class="line-draw ld-left" style="width: 64px; height: 3px; background: #b8973a; margin-bottom: 28px"></div>
 <p style="font-size: 17px; line-height: 1.9; color: #4a5568; margin-bottom: 20px">Hver klient får juridiske løsninger tilpasset sine konkrete mål, med de høyeste krav til profesjonalitet og konfidensialitet.</p>
 <p style="font-size: 17px; line-height: 1.9; color: #4a5568; margin-bottom: 36px">Vi bistår privatpersoner, gründere, selskaper og institusjoner – og kombinerer grundig juridisk analyse med praktiske, resultatorienterte råd.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
@@ -185,7 +222,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div><div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #b8973a; line-height: 1">04</div><div style="font-size: 15px; font-weight: 600; color: #0d1b2e; margin-top: 6px">Klienten i sentrum</div></div>
 </div>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; position: relative; padding: 0 0 28px 28px">
+<div class="reveal" style="flex: 1 1 420px; min-width: 0; position: relative; padding: 0 0 28px 28px">
 <div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 70%; height: 70%; border: 1px solid #b8973a"></div>
 <div style="position: relative; background: #0d1b2e; padding: 56px 48px; box-shadow: 0 24px 48px rgba(13,27,46,0.18)">
 <div aria-hidden="true" style="font-family: 'Cormorant Garamond', serif; font-size: 120px; line-height: 0.6; color: #b8973a; margin-bottom: 8px">“</div>
@@ -205,42 +242,42 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 </div>
 <p style="font-size: 17px; line-height: 1.8; color: #4a5568; max-width: 440px">Velg et fagområde for å se hvilke saker vi håndterer, hvordan prosessen foregår, og ofte stilte spørsmål.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<a href="/no/tvister/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<a href="/no/tvister/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Sivile og kommersielle tvister</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Søksmål om kontraktsbrudd, erstatning utenfor kontrakt, gjeldstvister og kommersielle saker.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
-<a href="/no/selskapsrett/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<a href="/no/selskapsrett/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-3v19M12 8l8 3v10M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Selskapsrett</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Etablering av PT og PT PMA, lisenser, selskapsstyring, generalforsamlinger og etterlevelse.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
-<a href="/no/eiendom/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<a href="/no/eiendom/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Eiendom og tomt</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Tomtetvister, skjøter, kjøp og salg av eiendom og rettigheter til tomt på BP Batams HPL-grunn.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
-<a href="/no/familierett/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<a href="/no/familierett/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="2.5"></circle><circle cx="16" cy="6" r="2.5"></circle><circle cx="12" cy="13" r="2"></circle><path d="M4 21v-5a4 4 0 0 1 4-4M20 21v-5a4 4 0 0 0-4-4M9 21v-2a3 3 0 0 1 6 0v2"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Familie- og arverett</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Skilsmisse, foreldreansvar, felleseie, ekteskap med utenlandsk ektefelle og arveoppgjør.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
-<a href="/no/arbeidsrett/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<a href="/no/arbeidsrett/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="1"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Arbeidsrett</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Oppsigelse, sluttvederlag, arbeidsavtaler, personalreglement og arbeidstvister.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
-<a href="/no/juridisk-radgivning/" class="vx-card" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
+<a href="/no/juridisk-radgivning/" class="vx-card reveal" style="display: flex; flex-direction: column; text-decoration: none; background: #ffffff; padding: 40px 36px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: #f7f4ee; display: flex; align-items: center; justify-content: center; margin-bottom: 24px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7b2c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="1"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg></div>
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 12px; font-weight: 500">Juridisk rådgivning og dokumenter</h3>
 <p style="font-size: 16px; line-height: 1.75; color: #4a5568; margin-bottom: 24px; flex: 1">Utforming og gjennomgang av kontrakter, juridiske betenkninger, due diligence og påkrav.</p>
-<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
+<span class="arr" style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d1f; font-weight: 600">Les mer →</span>
 </a>
 </div>
 </div>
@@ -251,7 +288,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div class="vx-hide-sm" style="flex: 0 1 400px; min-width: 0; position: relative; overflow: hidden; min-height: 460px">
 <img width="800" height="1000" loading="lazy" src="/img/novrianti-v2.jpg" alt="Novrianti, S.H." style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%">
 </div>
-<div style="flex: 1 1 460px; min-width: 0; padding: 96px 56px">
+<div class="reveal" style="flex: 1 1 460px; min-width: 0; padding: 96px 56px">
 <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #d4af5a; font-weight: 600; margin-bottom: 18px">Internasjonale klienter</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #ffffff; line-height: 1.12; margin-bottom: 24px">Rådgivning på ditt språk.</h2>
 <p style="font-size: 17px; line-height: 1.85; color: #c9d2e0; margin-bottom: 28px">Alle våre advokater arbeider flytende på engelsk, og vår grunnlegger, Novrianti, S.H., snakker også norsk. Utlendinger, utenlandske investorer og utenlandskeide (PMA) selskaper kan drøfte saken direkte med advokaten, uten tolk.</p>
@@ -259,7 +296,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-style: italic; color: #d4af5a; margin-bottom: 6px">Vi snakker norsk.</div>
 <p style="font-size: 16px; line-height: 1.7; color: #c9d2e0">Rådgivning om indonesisk rett på norsk, for privatpersoner og bedrifter.</p>
 </div>
-<a href="/no/utenlandske-klienter/" style="display: inline-block; padding: 17px 36px; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500">Tjenester for utenlandske klienter</a>
+<a class="btn btn-o" href="/no/utenlandske-klienter/" style="display: inline-block; padding: 17px 36px; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500">Tjenester for utenlandske klienter</a>
 </div>
 </div>
 </section>
@@ -269,10 +306,10 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div style="text-align: center; margin-bottom: 56px">
 <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 18px">Advokatene</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #0d1b2e; line-height: 1.12; margin-bottom: 20px">Møt advokatene</h2>
-<div style="width: 64px; height: 3px; background: #b8973a; margin: 0 auto"></div>
+<div class="line-draw" style="width: 64px; height: 3px; background: #b8973a; margin: 0 auto"></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
-<a href="/no/advokatene/#novrianti" class="vx-card" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
+<div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
+<a href="/no/advokatene/#novrianti" class="vx-card reveal" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
 <div style="overflow: hidden"><img width="800" height="1000" loading="lazy" src="/img/novrianti-v2.jpg" alt="Novrianti, S.H." style="height: auto; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; display: block"></div>
 <div style="padding: 28px 28px 32px; border-top: 3px solid #b8973a">
 <div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 6px; font-weight: 500">Novrianti, S.H.</div>
@@ -280,7 +317,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div style="font-size: 14px; color: #4a5568">Indonesisk · engelsk · norsk</div>
 </div>
 </a>
-<a href="/no/advokatene/#pristika" class="vx-card" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
+<a href="/no/advokatene/#pristika" class="vx-card reveal" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
 <div style="overflow: hidden"><img width="560" height="700" loading="lazy" src="/img/pristika-v2.jpg" alt="Dr. Pristika Handayani, S.H., M.H." style="height: auto; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; display: block"></div>
 <div style="padding: 28px 28px 32px; border-top: 3px solid #b8973a">
 <div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 6px; font-weight: 500">Dr. Pristika Handayani, S.H., M.H.</div>
@@ -288,7 +325,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div style="font-size: 14px; color: #4a5568">Indonesisk · engelsk</div>
 </div>
 </a>
-<a href="/no/advokatene/#miming" class="vx-card" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
+<a href="/no/advokatene/#miming" class="vx-card reveal" style="display: block; text-decoration: none; background: #ffffff; box-shadow: 0 2px 10px rgba(13,27,46,0.08)">
 <div style="overflow: hidden"><img width="560" height="596" loading="lazy" src="/img/miming-v3.jpg" alt="Miming Utami, S.H., M.H." style="height: auto; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; display: block"></div>
 <div style="padding: 28px 28px 32px; border-top: 3px solid #b8973a">
 <div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #0d1b2e; margin-bottom: 6px; font-weight: 500">Miming Utami, S.H., M.H.</div>
@@ -305,11 +342,11 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <div style="text-align: center; margin-bottom: 40px">
 <div style="font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 18px">Hvor vi bistår</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #0d1b2e; line-height: 1.12; margin-bottom: 20px">Advokat i hele Batam</h2>
-<div style="width: 64px; height: 3px; background: #b8973a; margin: 0 auto"></div>
+<div class="line-draw" style="width: 64px; height: 3px; background: #b8973a; margin: 0 auto"></div>
 </div>
 <p style="font-size: 18px; line-height: 1.85; color: #1f2a37; margin: 0 0 28px; text-align: center">Vivilex Attorneys at Law er et advokatfirma i Sei Beduk, Batam. Vi bistår privatpersoner, familier, bedrifter og utenlandske investorer i hele Batam – fra rådgivning og juridiske dokumenter til saker for Batam tingrett (Pengadilan Negeri Batam) og religiøs domstol (Pengadilan Agama Batam).</p>
 <div style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 14px; text-align: center">Vi bistår klienter i</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 72px"><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batam Kota</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Lubuk Baja (Nagoya)</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batu Ampar</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Bengkong</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sekupang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batu Aji</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sagulung</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sei Beduk</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Nongsa</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Belakang Padang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Bulang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Galang</span></div>
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 72px"><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batam Kota</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Lubuk Baja (Nagoya)</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batu Ampar</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Bengkong</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sekupang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Batu Aji</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sagulung</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Sei Beduk</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Nongsa</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Belakang Padang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Bulang</span><span style="font-size: 14px; border: 1px solid #e3d9c2; background: #ffffff; padding: 8px 14px; color: #1f2a37">Galang</span></div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 400; color: #0d1b2e; line-height: 1.15; margin-bottom: 12px; text-align: center">Ofte stilte spørsmål</h2>
 <div><details style="border-bottom: 1px solid #e3d9c2; padding: 20px 0"><summary style="cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #0d1b2e; font-weight: 500; line-height: 1.3">Hvordan bestiller jeg en konsultasjon hos Vivilex?</summary><p style="font-size: 17px; line-height: 1.8; color: #1f2a37; margin: 14px 0 0">Kontakt oss på WhatsApp på (+62) 812 1173 6489, på e-post eller via skjemaet på kontaktsiden. Beskriv saken kort, så avtaler vi en konsultasjon på kontoret vårt i Batam, på telefon eller på video.</p></details><details style="border-bottom: 1px solid #e3d9c2; padding: 20px 0"><summary style="cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #0d1b2e; font-weight: 500; line-height: 1.3">Hvilke saker hjelper dere med?</summary><p style="font-size: 17px; line-height: 1.8; color: #1f2a37; margin: 14px 0 0">Sivile og kommersielle tvister, selskapsrett og etablering av selskap, eiendom, familierett og arv (inkludert skilsmisse), arbeidsrett samt generell juridisk rådgivning og dokumenter.</p></details><details style="border-bottom: 1px solid #e3d9c2; padding: 20px 0"><summary style="cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #0d1b2e; font-weight: 500; line-height: 1.3">Kan jeg få rådgivning på norsk?</summary><p style="font-size: 17px; line-height: 1.8; color: #1f2a37; margin: 14px 0 0">Ja. Grunnleggeren vår, Novrianti, S.H., snakker norsk, og alle advokatene våre snakker flytende engelsk.</p></details><details style="border-bottom: 1px solid #e3d9c2; padding: 20px 0"><summary style="cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #0d1b2e; font-weight: 500; line-height: 1.3">Hjelper dere klienter som bor i Norge?</summary><p style="font-size: 17px; line-height: 1.8; color: #1f2a37; margin: 14px 0 0">Ja. Vi bistår klienter i hele Batam og klienter som bor i Norge eller andre land. Konsultasjoner kan gjøres på video, og dokumenter kan sendes elektronisk.</p></details><details style="border-bottom: 1px solid #e3d9c2; padding: 20px 0"><summary style="cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #0d1b2e; font-weight: 500; line-height: 1.3">Når har dere åpent?</summary><p style="font-size: 17px; line-height: 1.8; color: #1f2a37; margin: 14px 0 0">Mandag til fredag kl. 09.00–17.00 (indonesisk tid, WIB). Lørdag etter avtale.</p></details></div>
 </div>
@@ -320,7 +357,7 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 500; color: #0d1b2e; line-height: 1.15; margin-bottom: 12px">Trenger du juridisk bistand?</h2>
 <p style="font-size: 18px; color: #0d1b2e; line-height: 1.7">Fortell oss om saken din på WhatsApp eller e-post – på indonesisk, engelsk eller norsk.</p>
 </div>
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Hei%20Vivilex%20Attorneys%20at%20Law%2C%20jeg%20%C3%B8nsker%20%C3%A5%20be%20om%20en%20konsultasjon." target="_blank" rel="noopener" style="display: inline-block; padding: 20px 44px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Kontakt oss på WhatsApp</a><a href="/no/kontakt/#cf" style="display: inline-block; padding: 19px 43px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Send e-post</a></span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn" href="https://wa.me/6281211736489?text=Hei%20Vivilex%20Attorneys%20at%20Law%2C%20jeg%20%C3%B8nsker%20%C3%A5%20be%20om%20en%20konsultasjon." target="_blank" rel="noopener" style="display: inline-block; padding: 20px 44px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Kontakt oss på WhatsApp</a><a class="btn btn-o" href="/no/kontakt/#cf" style="display: inline-block; padding: 19px 43px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600">Send e-post</a></span>
 </div>
 </section>
 
@@ -374,6 +411,16 @@ a{color:#8a6d1f}a:hover{color:#0d1b2e}
   h.querySelectorAll('.hdr-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){h.classList.remove('open');b.setAttribute('aria-expanded','false')}});}
  document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('vivilex-lang',a.dataset.lang)}catch(e){}})});
+})();
+
+(function(){
+ var els=[].slice.call(document.querySelectorAll('.reveal,.line-draw'));
+ function show(el){el.classList.add('in');setTimeout(function(){el.classList.remove('reveal','line-draw','in')},1300);}
+ if(!('IntersectionObserver' in window)){els.forEach(show);}
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});}
+ var h=document.querySelector('.hdr'),on=false;
+ if(h){var sc=function(){var s=window.scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s);}};window.addEventListener('scroll',sc,{passive:true});sc();}
 })();
 </script>
 </body>

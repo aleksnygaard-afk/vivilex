@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -116,6 +117,42 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 .a-cta p{font-size:17px;color:#0d1b2e;margin:0 0 28px}
 .a-cta a{display:inline-block;padding:16px 40px;background:#0d1b2e;color:#f5f0e8;text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 @media (max-width:600px){.a-hero{padding:56px 20px 64px}.a-hero h1{font-size:38px}.a-list{padding:64px 20px}.prose{font-size:17px}.prose h2{font-size:28px}.a-cta h2{font-size:32px}}
+
+/* ---- motion: calm editorial animations ---- */
+@keyframes vx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vx-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hero-seq>*{animation:vx-rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.hero-seq>:nth-child(2){animation-delay:.06s}.hero-seq>:nth-child(3){animation-delay:.12s}.hero-seq>:nth-child(4){animation-delay:.18s}.hero-seq>:nth-child(5){animation-delay:.24s}.hero-seq>:nth-child(n+6){animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.stagger>.reveal:nth-child(2){transition-delay:60ms}.stagger>.reveal:nth-child(3){transition-delay:120ms}.stagger>.reveal:nth-child(4){transition-delay:180ms}.stagger>.reveal:nth-child(5){transition-delay:240ms}.stagger>.reveal:nth-child(n+6){transition-delay:300ms}
+.js .line-draw{transform:scaleX(0);transform-origin:center;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.js .line-draw.ld-left,.js .line-draw.flank-r{transform-origin:left}
+.js .line-draw.flank-l{transform-origin:right}
+.js .line-draw.in{transform:scaleX(1)}
+.vx-card img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.vx-card:hover img{transform:scale(1.035)}
+.vx-card .arr{display:inline-block;transition:transform .25s ease}
+.vx-card:hover .arr{transform:translateX(4px)}
+.hdr-cta,.btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn-o:hover{background-color:rgba(212,175,90,.12)!important}
+details summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';flex:none;font-family:'Montserrat',sans-serif;font-weight:300;font-size:26px;line-height:1;color:#b8973a;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:vx-fade .25s ease-out}
+.hdr{transition:box-shadow .25s ease,margin-bottom .25s ease}
+.hdr-in{transition:min-height .25s ease}
+.hdr.scrolled{box-shadow:0 8px 24px rgba(7,17,30,.25)}
+@media (min-width:641px){.hdr.scrolled{margin-bottom:20px}.hdr.scrolled .hdr-in{min-height:84px}}
+@media print{.js .reveal,.js .line-draw{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .reveal,.js .line-draw{opacity:1!important;transform:none!important}
+ .vx-card:hover,.vx-card:hover img,.vx-card:hover .arr{transform:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "id", "mainEntity": [{"@type": "Question", "name": "Di pengadilan mana perceraian diajukan?", "acceptedAnswer": {"@type": "Answer", "text": "Bagi pasangan beragama Islam, perceraian diajukan ke Pengadilan Agama. Bagi pasangan non-Muslim, perceraian diajukan ke Pengadilan Negeri. Di Batam, keduanya memiliki pengadilan tingkat pertama sendiri."}}, {"@type": "Question", "name": "Apakah mediasi wajib dalam perkara perceraian?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. Sebelum pemeriksaan pokok perkara, pengadilan mewajibkan para pihak menempuh mediasi. Mediasi juga dapat menghasilkan kesepakatan mengenai hak asuh anak dan pembagian harta."}}, {"@type": "Question", "name": "Apakah perjanjian pisah harta bisa dibuat setelah menikah?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Sejak Putusan Mahkamah Konstitusi Nomor 69/PUU-XIII/2015, perjanjian perkawinan dapat dibuat sebelum maupun selama perkawinan berlangsung. Hal ini penting terutama bagi pasangan perkawinan campuran yang ingin memiliki properti di Indonesia."}}, {"@type": "Question", "name": "Hukum apa yang berlaku untuk pembagian warisan?", "acceptedAnswer": {"@type": "Answer", "text": "Bergantung pada agama pewaris dan para ahli waris. Umumnya berlaku hukum waris Islam (Kompilasi Hukum Islam) atau hukum waris perdata (KUHPerdata). Kami membantu menentukan hukum yang berlaku dan menghitung bagian masing-masing ahli waris."}}, {"@type": "Question", "name": "Berapa biaya jasa pengacara perceraian?", "acceptedAnswer": {"@type": "Answer", "text": "Biaya bergantung pada jenis perkara dan kompleksitasnya, misalnya apakah ada sengketa hak asuh atau harta. Kami menyampaikan rincian biaya secara tertulis sebelum perkara ditangani."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://vivi-lex.com/"}, {"@type": "ListItem", "position": 2, "name": "Bidang Praktik", "item": "https://vivi-lex.com/#layanan"}, {"@type": "ListItem", "position": 3, "name": "Pengacara Perceraian, Hak Asuh Anak & Waris di Batam", "item": "https://vivi-lex.com/hukum-keluarga/"}]}</script>
@@ -126,14 +163,14 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <header class="hdr"><div class="hdr-in"><a class="hdr-logo" href="/"><img src="/img/logo-v2.png" alt="Vivilex Attorneys at Law, ke beranda" width="70" height="60"></a><nav class="hdr-nav" id="hdr-nav" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#layanan" class="on">Bidang Praktik</a><a href="/klien-asing/">Klien Asing</a><a href="/tim/">Tim Kami</a><a href="/kontak/">Kontak</a></nav><div class="hdr-right"><div class="lang" role="group" aria-label="Pilih bahasa"><a href="/hukum-keluarga/" hreflang="id" lang="id" data-lang="id" class="on" aria-current="true">ID</a><a href="/en/family-law/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/no/familierett/" hreflang="nb" lang="nb" data-lang="no">NO</a></div><a class="hdr-cta" href="/kontak/">Konsultasi</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="hdr-nav" aria-label="Menu"><span></span><span></span><span></span></button></div></div></header>
 
 <section class="vx-sec" style="padding: 72px 32px 96px; background: radial-gradient(ellipse 70% 80% at 85% 0%, rgba(184,151,58,0.18) 0%, transparent 65%), linear-gradient(180deg, #0d1b2e 0%, #112240 100%); color: #f5f0e8">
-<div style="max-width: 1100px; margin: 0 auto">
+<div class="hero-seq" style="max-width: 1100px; margin: 0 auto">
 <nav aria-label="Breadcrumb" style="font-size: 13px; letter-spacing: 0.08em; color: #c9d2e0; margin-bottom: 40px"><a href="/" style="text-decoration: none; color: #d4af5a">Beranda</a> <span aria-hidden="true">/</span> <a href="/#layanan" style="text-decoration: none; color: #d4af5a">Bidang Praktik</a> <span aria-hidden="true">/</span> <span style="color: #ffffff">Hukum Keluarga &amp; Waris</span></nav>
 <div style="font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: #d4af5a; font-weight: 600; margin-bottom: 16px">Bidang Praktik</div>
 <h1 class="vx-h1" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 400; line-height: 1.12; color: #ffffff; max-width: 820px; margin-bottom: 24px">Pengacara Perceraian, Hak Asuh Anak &amp; Waris di Batam</h1>
 <p style="font-size: 18px; line-height: 1.9; color: #c9d2e0; font-weight: 400; max-width: 720px; margin-bottom: 40px">Perkara keluarga menyangkut hal yang paling pribadi. Kami mendampingi Anda dengan tenang, rahasia, dan jelas — mulai dari konsultasi awal, mediasi, hingga persidangan di Pengadilan Agama atau Pengadilan Negeri Batam.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Halo%20Vivilex%20Attorneys%20at%20Law%2C%20saya%20ingin%20mengajukan%20konsultasi." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 36px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Konsultasi via WhatsApp</a><a href="/kontak/#cf" style="display: inline-block; padding: 14px 35px; background: transparent; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Kirim Email</a></span>
-<a href="/tim/" style="display: inline-block; padding: 14px 36px; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Tim Advokat</a>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn" href="https://wa.me/6281211736489?text=Halo%20Vivilex%20Attorneys%20at%20Law%2C%20saya%20ingin%20mengajukan%20konsultasi." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 36px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Konsultasi via WhatsApp</a><a class="btn btn-o" href="/kontak/#cf" style="display: inline-block; padding: 14px 35px; background: transparent; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Kirim Email</a></span>
+<a class="btn btn-o" href="/tim/" style="display: inline-block; padding: 14px 36px; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Tim Advokat</a>
 </div>
 </div>
 </section>
@@ -142,13 +179,13 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <div style="max-width: 1100px; margin: 0 auto">
 <div style="font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 16px">Perkara yang Kami Tangani</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 400; color: #0d1b2e; line-height: 1.2; margin-bottom: 48px">Pendampingan untuk setiap tahap kehidupan keluarga</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perceraian</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Gugatan cerai dan permohonan cerai talak, termasuk mediasi wajib di pengadilan dan perundingan kesepakatan.</p></div>
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Hak Asuh Anak &amp; Nafkah</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penetapan hak asuh, hak berkunjung, nafkah anak, serta nafkah iddah dan mut'ah.</p></div>
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Harta Bersama</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Inventarisasi dan pembagian harta yang diperoleh selama perkawinan, termasuk properti dan saham.</p></div>
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perjanjian Perkawinan</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penyusunan perjanjian pisah harta, sebelum maupun selama perkawinan — penting bagi pasangan perkawinan campuran.</p></div>
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Waris</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penetapan ahli waris, pembagian warisan menurut hukum Islam atau hukum perdata, dan penyelesaian sengketa waris.</p></div>
-<div style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perkawinan Campuran</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Nasihat bagi pasangan WNI dan WNA mengenai harta, kewarganegaraan anak, dan perceraian lintas negara.</p></div>
+<div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perceraian</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Gugatan cerai dan permohonan cerai talak, termasuk mediasi wajib di pengadilan dan perundingan kesepakatan.</p></div>
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Hak Asuh Anak &amp; Nafkah</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penetapan hak asuh, hak berkunjung, nafkah anak, serta nafkah iddah dan mut'ah.</p></div>
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Harta Bersama</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Inventarisasi dan pembagian harta yang diperoleh selama perkawinan, termasuk properti dan saham.</p></div>
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perjanjian Perkawinan</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penyusunan perjanjian pisah harta, sebelum maupun selama perkawinan — penting bagi pasangan perkawinan campuran.</p></div>
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Waris</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Penetapan ahli waris, pembagian warisan menurut hukum Islam atau hukum perdata, dan penyelesaian sengketa waris.</p></div>
+<div class="reveal" style="background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Perkawinan Campuran</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Nasihat bagi pasangan WNI dan WNA mengenai harta, kewarganegaraan anak, dan perceraian lintas negara.</p></div>
 </div>
 </div>
 </section>
@@ -199,7 +236,7 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <section class="vx-sec" style="background: linear-gradient(135deg, #c9a548 0%, #b8973a 55%, #a6852f 100%); padding: 88px 32px; text-align: center">
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: #0d1b2e; line-height: 1.2; margin-bottom: 14px">Bicarakan perkara keluarga Anda secara rahasia</h2>
 <p style="font-size: 17px; color: #0d1b2e; margin-bottom: 28px">Konsultasi dalam Bahasa Indonesia, Inggris, atau Norwegia.</p>
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Halo%20Vivilex%20Attorneys%20at%20Law%2C%20saya%20ingin%20mengajukan%20konsultasi." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 40px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Hubungi via WhatsApp</a><a href="/kontak/#cf" style="display: inline-block; padding: 14px 39px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Kirim Email</a></span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn" href="https://wa.me/6281211736489?text=Halo%20Vivilex%20Attorneys%20at%20Law%2C%20saya%20ingin%20mengajukan%20konsultasi." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 40px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Hubungi via WhatsApp</a><a class="btn btn-o" href="/kontak/#cf" style="display: inline-block; padding: 14px 39px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Kirim Email</a></span>
 </section>
 
 
@@ -252,6 +289,16 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
   h.querySelectorAll('.hdr-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){h.classList.remove('open');b.setAttribute('aria-expanded','false')}});}
  document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('vivilex-lang',a.dataset.lang)}catch(e){}})});
+})();
+
+(function(){
+ var els=[].slice.call(document.querySelectorAll('.reveal,.line-draw'));
+ function show(el){el.classList.add('in');setTimeout(function(){el.classList.remove('reveal','line-draw','in')},1300);}
+ if(!('IntersectionObserver' in window)){els.forEach(show);}
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});}
+ var h=document.querySelector('.hdr'),on=false;
+ if(h){var sc=function(){var s=window.scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s);}};window.addEventListener('scroll',sc,{passive:true});sc();}
 })();
 </script>
 </body>

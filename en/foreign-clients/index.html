@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -116,6 +117,42 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 .a-cta p{font-size:17px;color:#0d1b2e;margin:0 0 28px}
 .a-cta a{display:inline-block;padding:16px 40px;background:#0d1b2e;color:#f5f0e8;text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 @media (max-width:600px){.a-hero{padding:56px 20px 64px}.a-hero h1{font-size:38px}.a-list{padding:64px 20px}.prose{font-size:17px}.prose h2{font-size:28px}.a-cta h2{font-size:32px}}
+
+/* ---- motion: calm editorial animations ---- */
+@keyframes vx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vx-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hero-seq>*{animation:vx-rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.hero-seq>:nth-child(2){animation-delay:.06s}.hero-seq>:nth-child(3){animation-delay:.12s}.hero-seq>:nth-child(4){animation-delay:.18s}.hero-seq>:nth-child(5){animation-delay:.24s}.hero-seq>:nth-child(n+6){animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.stagger>.reveal:nth-child(2){transition-delay:60ms}.stagger>.reveal:nth-child(3){transition-delay:120ms}.stagger>.reveal:nth-child(4){transition-delay:180ms}.stagger>.reveal:nth-child(5){transition-delay:240ms}.stagger>.reveal:nth-child(n+6){transition-delay:300ms}
+.js .line-draw{transform:scaleX(0);transform-origin:center;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.js .line-draw.ld-left,.js .line-draw.flank-r{transform-origin:left}
+.js .line-draw.flank-l{transform-origin:right}
+.js .line-draw.in{transform:scaleX(1)}
+.vx-card img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.vx-card:hover img{transform:scale(1.035)}
+.vx-card .arr{display:inline-block;transition:transform .25s ease}
+.vx-card:hover .arr{transform:translateX(4px)}
+.hdr-cta,.btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}
+.btn:hover{filter:brightness(1.08)}
+.btn-o:hover{background-color:rgba(212,175,90,.12)!important}
+details summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';flex:none;font-family:'Montserrat',sans-serif;font-weight:300;font-size:26px;line-height:1;color:#b8973a;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:vx-fade .25s ease-out}
+.hdr{transition:box-shadow .25s ease,margin-bottom .25s ease}
+.hdr-in{transition:min-height .25s ease}
+.hdr.scrolled{box-shadow:0 8px 24px rgba(7,17,30,.25)}
+@media (min-width:641px){.hdr.scrolled{margin-bottom:20px}.hdr.scrolled .hdr-in{min-height:84px}}
+@media print{.js .reveal,.js .line-draw{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .reveal,.js .line-draw{opacity:1!important;transform:none!important}
+ .vx-card:hover,.vx-card:hover img,.vx-card:hover .arr{transform:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Can I get advice from abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Consultations can take place via WhatsApp, email, or video call, and documents can be sent electronically."}}, {"@type": "Question", "name": "Do foreign documents need to be legalised?", "acceptedAnswer": {"@type": "Answer", "text": "Foreign documents to be used in Indonesia generally need to be legalised or apostilled, and then translated by a sworn translator. We will tell you which documents require this."}}, {"@type": "Question", "name": "In which language are court hearings held?", "acceptedAnswer": {"@type": "Answer", "text": "Hearings in Indonesian courts are conducted in Indonesian. We represent you in court and explain every step to you in English or Norwegian."}}, {"@type": "Question", "name": "Can a foreigner own property in their own name?", "acceptedAnswer": {"@type": "Answer", "text": "Foreigners cannot hold Freehold Title (Hak Milik), but may own a residential home under a Right of Use (Hak Pakai) in accordance with the regulations. Avoid nominee arrangements (registering property in someone else's name), as they are high-risk and may be void by law."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vivi-lex.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Lawyers for Expatriates & Foreign Investors in Batam", "item": "https://vivi-lex.com/en/foreign-clients/"}]}</script>
@@ -126,7 +163,7 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <header class="hdr"><div class="hdr-in"><a class="hdr-logo" href="/en/"><img src="/img/logo-v2.png" alt="Vivilex Attorneys at Law, to home page" width="70" height="60"></a><nav class="hdr-nav" id="hdr-nav" aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/#layanan">Practice Areas</a><a href="/en/foreign-clients/" class="on" aria-current="page">Foreign Clients</a><a href="/en/team/">Our Team</a><a href="/en/contact/">Contact</a></nav><div class="hdr-right"><div class="lang" role="group" aria-label="Choose language"><a href="/klien-asing/" hreflang="id" lang="id" data-lang="id">ID</a><a href="/en/foreign-clients/" hreflang="en" lang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="/no/utenlandske-klienter/" hreflang="nb" lang="nb" data-lang="no">NO</a></div><a class="hdr-cta" href="/en/contact/">Consultation</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="hdr-nav" aria-label="Menu"><span></span><span></span><span></span></button></div></div></header>
 
 <section class="vx-sec" style="padding: 72px 32px 96px; background: radial-gradient(ellipse 70% 80% at 85% 0%, rgba(184,151,58,0.18) 0%, transparent 65%), linear-gradient(180deg, #0d1b2e 0%, #112240 100%); color: #f5f0e8">
-<div style="max-width: 1100px; margin: 0 auto">
+<div class="hero-seq" style="max-width: 1100px; margin: 0 auto">
 <nav aria-label="Breadcrumb" style="font-size: 13px; letter-spacing: 0.08em; color: #c9d2e0; margin-bottom: 40px"><a href="/en/" style="text-decoration: none; color: #d4af5a">Home</a> <span aria-hidden="true">/</span> <span style="color: #ffffff">Foreign Clients</span></nav>
 <div style="font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: #d4af5a; font-weight: 600; margin-bottom: 16px">International Clients</div>
 <h1 class="vx-h1" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 400; line-height: 1.12; color: #ffffff; max-width: 860px; margin-bottom: 24px">Lawyers for Expatriates &amp; Foreign Investors in Batam</h1>
@@ -136,7 +173,7 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <span style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(184,151,58,0.5); padding: 8px 16px; color: #f5f0e8">English</span>
 <span style="font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid #b8973a; background: rgba(184,151,58,0.12); padding: 8px 16px; color: #d4af5a">Norsk</span>
 </div>
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 36px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Consultation via WhatsApp</a><a href="/en/contact/#cf" style="display: inline-block; padding: 14px 35px; background: transparent; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Send an Email</a></span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn" href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 36px; background: #b8973a; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Consultation via WhatsApp</a><a class="btn btn-o" href="/en/contact/#cf" style="display: inline-block; padding: 14px 35px; background: transparent; border: 1px solid #d4af5a; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Send an Email</a></span>
 </div>
 </section>
 
@@ -144,13 +181,13 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <div style="max-width: 1100px; margin: 0 auto">
 <div style="font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: #8a6d1f; font-weight: 600; margin-bottom: 16px">What Foreign Clients Ask Us About</div>
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 400; color: #0d1b2e; line-height: 1.2; margin-bottom: 48px">Services for foreign nationals and companies</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<a class="vx-card" href="/en/corporate-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Setting Up a PT PMA</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Ownership structure, business sectors open to foreign investment, and licensing in Batam.</p></a>
-<a class="vx-card" href="/en/property/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Property for Foreigners</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Right of Use (Hak Pakai), long-term leases, and due diligence before buying a house or apartment.</p></a>
-<a class="vx-card" href="/en/family-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Mixed Marriages</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Prenuptial and postnuptial agreements, children's citizenship, divorce, and cross-border custody.</p></a>
-<a class="vx-card" href="/en/legal-advisory/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Bilingual Contracts</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Indonesian–English agreements that are valid under Indonesian law and understood by both parties.</p></a>
-<a class="vx-card" href="/en/employment-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Working in Indonesia</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Employment contracts for foreign workers and your rights as an employee.</p></a>
-<a class="vx-card" href="/en/litigation/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Disputes &amp; Debt Recovery</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Representing you before Indonesian courts, with every step explained in your language.</p></a>
+<div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<a class="vx-card reveal" href="/en/corporate-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Setting Up a PT PMA</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Ownership structure, business sectors open to foreign investment, and licensing in Batam.</p></a>
+<a class="vx-card reveal" href="/en/property/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Property for Foreigners</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Right of Use (Hak Pakai), long-term leases, and due diligence before buying a house or apartment.</p></a>
+<a class="vx-card reveal" href="/en/family-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Mixed Marriages</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Prenuptial and postnuptial agreements, children's citizenship, divorce, and cross-border custody.</p></a>
+<a class="vx-card reveal" href="/en/legal-advisory/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Bilingual Contracts</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Indonesian–English agreements that are valid under Indonesian law and understood by both parties.</p></a>
+<a class="vx-card reveal" href="/en/employment-law/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Working in Indonesia</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Employment contracts for foreign workers and your rights as an employee.</p></a>
+<a class="vx-card reveal" href="/en/litigation/" style="display: block; text-decoration: none; background: #ffffff; padding: 36px 32px; border-top: 3px solid #b8973a; box-shadow: 0 2px 10px rgba(13,27,46,0.06)"><h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0d1b2e; margin-bottom: 10px">Disputes &amp; Debt Recovery</h3><p style="font-size: 15px; line-height: 1.8; color: #4a5568; font-weight: 400">Representing you before Indonesian courts, with every step explained in your language.</p></a>
 </div>
 </div>
 </section>
@@ -166,7 +203,7 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; font-style: italic; color: #8a6d1f; line-height: 1.15; margin-bottom: 24px">Vi snakker norsk.</h2>
 <p style="font-size: 17px; line-height: 1.9; color: #1f2a37; font-weight: 400; margin-bottom: 18px">Novrianti, S.H. er grunnlegger og managing partner i Vivilex og gir rådgivning om indonesisk rett på norsk, for privatpersoner og bedrifter.</p>
 <p style="font-size: 16px; line-height: 1.9; color: #4a5568; font-weight: 400; margin-bottom: 32px">Enten det gjelder eiendom, ekteskap, arbeid eller etablering av selskap i Batam, kan du drøfte saken direkte med advokaten – på ditt eget språk.</p>
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 14px 36px; border: 1px solid #b8973a; color: #8a6d1f; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Ta kontakt</a><a href="/en/contact/#cf" style="display: inline-block; padding: 14px 36px; border: 1px solid #b8973a; color: #8a6d1f; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Send an Email</a></span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn btn-o" href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 14px 36px; border: 1px solid #b8973a; color: #8a6d1f; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Ta kontakt</a><a class="btn btn-o" href="/en/contact/#cf" style="display: inline-block; padding: 14px 36px; border: 1px solid #b8973a; color: #8a6d1f; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500">Send an Email</a></span>
 </div>
 </div>
 </section>
@@ -185,7 +222,7 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
 <section class="vx-sec" style="background: linear-gradient(135deg, #c9a548 0%, #b8973a 55%, #a6852f 100%); padding: 88px 32px; text-align: center">
 <h2 class="vx-h2" style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: #0d1b2e; line-height: 1.2; margin-bottom: 14px">Indonesian legal advice, in your language</h2>
 <p style="font-size: 17px; color: #0d1b2e; margin-bottom: 28px">Bahasa Indonesia · English · Norsk</p>
-<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 40px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Contact us on WhatsApp</a><a href="/en/contact/#cf" style="display: inline-block; padding: 14px 39px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Send an Email</a></span>
+<span style="display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: inherit; vertical-align: middle"><a class="btn" href="https://wa.me/6281211736489?text=Hello%20Vivilex%20Attorneys%20at%20Law%2C%20I%20would%20like%20to%20request%20a%20consultation." target="_blank" rel="noopener" style="display: inline-block; padding: 15px 40px; background: #0d1b2e; color: #f5f0e8; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Contact us on WhatsApp</a><a class="btn btn-o" href="/en/contact/#cf" style="display: inline-block; padding: 14px 39px; background: transparent; border: 1px solid #0d1b2e; color: #0d1b2e; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600">Send an Email</a></span>
 </section>
 
 
@@ -238,6 +275,16 @@ a{color:#8a6d1f}a:hover{color:#1f2a37}
   h.querySelectorAll('.hdr-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){h.classList.remove('open');b.setAttribute('aria-expanded','false')}});}
  document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('vivilex-lang',a.dataset.lang)}catch(e){}})});
+})();
+
+(function(){
+ var els=[].slice.call(document.querySelectorAll('.reveal,.line-draw'));
+ function show(el){el.classList.add('in');setTimeout(function(){el.classList.remove('reveal','line-draw','in')},1300);}
+ if(!('IntersectionObserver' in window)){els.forEach(show);}
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});}
+ var h=document.querySelector('.hdr'),on=false;
+ if(h){var sc=function(){var s=window.scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s);}};window.addEventListener('scroll',sc,{passive:true});sc();}
 })();
 </script>
 </body>
